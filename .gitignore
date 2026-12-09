@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Freqtrade : données et résultats générés (jamais dans git)
+user_data/data/
+user_data/backtest_results/
+user_data/hyperopt_results/
+user_data/logs/
+user_data/plot/
+user_data/freqaimodels/
+user_data/notebooks/
+user_data/hyperopts/
+*.sqlite
+*.sqlite-*
+
+# Configs privées (clés API éventuelles)
+config.private.json
+user_data/config.private.json
+
+.DS_Store
