@@ -36,6 +36,12 @@ freqtrade download-data -c user_data/config.json --userdir user_data \
 
 Relancer la même commande plus tard ne télécharge que les bougies manquantes.
 
+Vérifier ce qui est disponible (plages de dates et nombre de bougies) :
+
+```bash
+freqtrade list-data -c user_data/config.json --userdir user_data --show-timerange
+```
+
 ## Lancer un backtest
 
 ```bash
@@ -63,6 +69,9 @@ backtest avec `-s NomDeLaClasse`.
 ## À savoir
 
 - Le backtest a besoin d'accéder à l'API publique de Binance (liste des marchés et frais),
-  même hors téléchargement. Pas besoin de compte ni de clé.
+  même hors téléchargement. Pas besoin de compte ni de clé. Si un bloqueur DNS
+  (Pi-hole, AdGuard Home…) filtre le réseau, autoriser `api.binance.com` et `data.binance.vision`.
+- Avec une période sans date de fin (`20200101-`), Freqtrade affiche
+  « Backtest result caching disabled » : c'est sans conséquence.
 - Un bon résultat en backtest ne garantit rien en réel : attention au surapprentissage
   (régler les paramètres jusqu'à coller au passé).
